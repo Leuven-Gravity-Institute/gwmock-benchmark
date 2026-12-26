@@ -775,8 +775,8 @@ release = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gwmock-signal", extras = ["jax"], marker = "extra == 'signal'", specifier = ">=0.24.1" },
-    { name = "gwmock-signal", extras = ["pycbc"], marker = "python_full_version < '3.15' and extra == 'signal'", specifier = ">=0.24.1" },
+    { name = "gwmock-signal", extras = ["jax"], marker = "extra == 'signal'", specifier = ">=0.25.1" },
+    { name = "gwmock-signal", extras = ["pycbc"], marker = "python_full_version < '3.15' and extra == 'signal'", specifier = ">=0.25.1" },
     { name = "typer", specifier = ">=0.19.0" },
 ]
 provides-extras = ["signal"]
@@ -814,7 +814,7 @@ wheels = [
 
 [[package]]
 name = "gwmock-signal"
-version = "0.24.1"
+version = "0.25.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "astropy" },
@@ -824,9 +824,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/15/16/4cfcfcef48ca64b2a067809a921c0ff6ef01101d446dbb1b43b04c890ce9/gwmock_signal-0.24.1.tar.gz", hash = "sha256:fc18b192fdcc2d280aad91a8d9c65556b05902afb7a6c6ba36f53b63ce4c8599", size = 749592, upload-time = "2026-11-17T07:17:48.241Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ef/06/e4e11b0063648850ba7e699bbd03beda98da76c65cbbe8afe9edda08c56a/gwmock_signal-0.25.1.tar.gz", hash = "sha256:b059d8d98bf6a766651dcc3cbb5a3c2345111fe08f1f2eeb66268f4eb7769617", size = 779917, upload-time = "2026-12-23T09:45:05.066Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9b/36/c0eef76df6ef5ed492c51a7ca63f8e2c24164fbec07868ec885ddb96cb7d/gwmock_signal-0.24.1-py3-none-any.whl", hash = "sha256:52e9df876e88fca7d69bfe77a33a061d02cc22193846a73e32cc6691717a1185", size = 260953, upload-time = "2026-11-17T07:17:46.489Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/b8/f662d01919a916327873d1f50ef417b54eacb8dfe69f0fc01ec6f7d1685f/gwmock_signal-0.25.1-py3-none-any.whl", hash = "sha256:d0deab5240eebbab1ff904794a6f6dc8fa3649ec3dbf99d0978ec9f10b252d05", size = 276157, upload-time = "2026-12-23T09:45:03.411Z" },
 ]
 
 [package.optional-dependencies]
