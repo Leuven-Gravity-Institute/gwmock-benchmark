@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
+import importlib
 import pkgutil
-
-import pytest
 
 import gwmock_benchmark
 
@@ -28,7 +27,13 @@ def test_import_main_package():
     assert gwmock_benchmark.__version__ is not None
 
 
-@pytest.mark.parametrize("module_name", get_all_submodules(gwmock_benchmark))
-def test_import_submodule(module_name):
-    """Test that all submodules can be imported."""
-    __import__(module_name)
+def test_import_submodules():
+    """Test that all submodules can be imported.
+
+    It loops over them instead of being parametrized: a parametrized test loses a case when a module
+    is removed or renamed, which looks like a test that no longer runs.
+    """
+    names = get_all_submodules(gwmock_benchmark)
+    assert names
+    for name in names:
+        importlib.import_module(name)
