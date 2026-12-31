@@ -87,12 +87,13 @@ submitting a pull request—this guide will help you get started.
       against the pull request; being skipped or not running at all counts as a failure. Editing or
       deleting a test in the pull request therefore does not change the tests that judge it, and a
       `conftest.py` added by the pull request is not used.
-    - **suiteguard (coverage)** runs the pull request's own tests and compares each source file's
-      line and branch coverage with its entry in `tests/coverage_baseline.json`. The coverage must
-      equal the entry: a file whose coverage fell fails, and a file whose coverage rose needs its
-      entry raised in the same pull request, so that the gain is kept. A new source file needs at
-      least 95% line and branch coverage. A run in which any test fails fails the check. When it
-      fails, its log shows the baseline it measured.
+    - **suiteguard (coverage)** runs the pull request's own tests and compares the line and branch
+      coverage of each file under `src/` with its entry in `tests/coverage_baseline.json`. The
+      coverage must equal the entry: a file whose coverage fell fails, and a file whose coverage rose
+      needs its entry raised in the same pull request, so that the gain is kept. A new file under
+      `src/` needs at least 95% line and branch coverage. The coverage of `scripts/` is not measured.
+      A run in which any test fails fails the check. When it fails, its log shows the baseline it
+      measured.
     - **suiteguard (spec)** compares the pull request with `main` and lists the ways it finds in which
       it weakens the checks: a removed test or assertion, an added skip, a loosened tolerance, a
       changed checker setting, and so on. Each must be declared in the spec-change record

@@ -118,7 +118,7 @@ plugins = ["pytest_cov", "pytest_mock"]
 sync-args = ["--group", "dev"]
 
 [tool.suiteguard.coverage]
-# Each source file's line and branch coverage must equal its entry in the baseline; lowering an entry
+# The line and branch coverage of each file under src/ must equal its entry in the baseline; lowering an entry
 # is a weakening that has to be declared. A new file needs at least `floor` per cent of each.
 baseline = "tests/coverage_baseline.json"
 floor = 95.0
