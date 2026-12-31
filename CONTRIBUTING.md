@@ -129,8 +129,9 @@ submitting a pull request—this guide will help you get started.
     declared.
 
     Do not parametrize a test over the files of `data/` or the modules of the package: loop over them
-    in the test instead. Each case would count as a test of its own, and **suiteguard (base-tests)**
-    would refuse every pull request that removes or renames one of those files.
+    in the test instead, with pytest's `subtests`, as `tests/test_data.py` does. Each case would count
+    as a test of its own, and **suiteguard (base-tests)** would refuse every pull request that removes
+    or renames one of those files.
 
     You can run the checks locally, with `main` merged into your branch. These commands put a copy of
     `main` and their results in a new temporary directory:

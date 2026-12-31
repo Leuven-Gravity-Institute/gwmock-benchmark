@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import importlib
 import json
-from collections.abc import Callable
 from pathlib import Path
 
 from gwmock_benchmark.harness import MAX_RECORD_BYTES, check_provenance, validate_record
@@ -24,46 +23,27 @@ def test_data_dir_exists():
 
 
 # The tests below loop over the records instead of being parametrized: a parametrized test loses a case when a
-# record is removed or renamed, which looks like a test that no longer runs.
+# record is removed or renamed, which looks like a test that no longer runs. Each failing record is still reported.
 
 
-def _problems_by_record(check: Callable[[Path, dict], list[str]]) -> list[str]:
-    """Apply ``check`` to every committed record and return what it reports, each with the record's path."""
-    found = []
-    for path in _RECORDS:
-        try:
-            problems = check(path, json.loads(path.read_text()))
-        except (ValueError, KeyError, TypeError) as error:  # one bad record must not hide the others
-            problems = [f"{type(error).__name__}: {error}"]
-        found.extend(f"{path.relative_to(_DATA_DIR)}: {problem}" for problem in problems)
-    return found
-
-
-def test_records_are_valid():
+def test_records_are_valid(subtests):
     """Each committed record satisfies the schema, size cap, and carries no hostname."""
-
-    def check(path: Path, record: dict) -> list[str]:
-        validate_record(record)
-        problems = []
-        if path.stat().st_size > MAX_RECORD_BYTES:
-            problems.append(f"larger than {MAX_RECORD_BYTES} bytes")
-        if "hostname" in record.get("provenance", {}):
-            problems.append("leaks a hostname")
-        return problems
-
-    problems = _problems_by_record(check)
-    assert not problems, "\n".join(problems)
+    for path in _RECORDS:
+        with subtests.test(msg=str(path.relative_to(_DATA_DIR))):
+            record = json.loads(path.read_text())
+            validate_record(record)
+            assert path.stat().st_size <= MAX_RECORD_BYTES
+            assert "hostname" not in record.get("provenance", {}), f"{path} leaks a hostname"
 
 
-def test_records_are_internally_consistent():
+def test_records_are_internally_consistent(subtests):
     """Each committed record has complete provenance and self-consistent derived metrics."""
-
-    def check(path: Path, record: dict) -> list[str]:
-        problems = check_provenance(record)
-        suite_module = importlib.import_module(f"gwmock_benchmark.suites.{path.relative_to(_DATA_DIR).parts[0]}")
-        if hasattr(suite_module, "check_contribution"):
-            problems.extend(suite_module.check_contribution(record))
-        return problems
-
-    problems = _problems_by_record(check)
-    assert not problems, "\n".join(problems)
+    for path in _RECORDS:
+        with subtests.test(msg=str(path.relative_to(_DATA_DIR))):
+            record = json.loads(path.read_text())
+            problems = check_provenance(record)
+            package = path.relative_to(_DATA_DIR).parts[0]
+            suite_module = importlib.import_module(f"gwmock_benchmark.suites.{package}")
+            if hasattr(suite_module, "check_contribution"):
+                problems.extend(suite_module.check_contribution(record))
+            assert not problems, "\n".join(problems)
