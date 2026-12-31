@@ -788,17 +788,17 @@ provides-extras = ["signal"]
 [package.metadata.requires-dev]
 build = [{ name = "hatch", specifier = ">=1.18.2" }]
 dev = [
-    { name = "mutmut", specifier = ">=3.8.1" },
-    { name = "prek", specifier = ">=0.5.12" },
+    { name = "mutmut", specifier = ">=3.10.0" },
+    { name = "prek", specifier = ">=0.6.2" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
-    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.4.2" },
+    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.4.3" },
     { name = "pytest-mock", specifier = ">=3.17.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
+    { name = "ruff", specifier = ">=0.17.8" },
 ]
 docs = [
-    { name = "mkdocstrings-python", specifier = ">=2.0.11" },
-    { name = "zensical", specifier = ">=0.1.4" },
+    { name = "mkdocstrings-python", specifier = ">=2.0.12" },
+    { name = "zensical", specifier = ">=0.1.8" },
 ]
 release = [{ name = "git-cliff", specifier = ">=2.14.2" }]
 
