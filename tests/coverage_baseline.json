@@ -69,7 +69,7 @@
     },
     "src/gwmock_benchmark/suites/signal.py": {
         "branches": 37.17,
-        "lines": 51.35
+        "lines": 51.67
     },
     "src/gwmock_benchmark/utils/__init__.py": {
         "branches": 100.0,
