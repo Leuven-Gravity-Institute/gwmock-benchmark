@@ -9,3 +9,15 @@
 # [[change]]
 # item = "assert-removed: tests/harness/test_record.py::test_name"
 # reason = "Why the assertion no longer holds, and which test pins the new rule."
+
+[[change]]
+item = "setting-changed: .github/workflows/ci.yml"
+reason = "Adds the pyright job, which checks the types, and lets the test-signal job run the tests of the per-event path too. The other jobs are unchanged."
+
+[[change]]
+item = "setting-changed: .pre-commit-config.yaml"
+reason = "Adds the pyright hook, and skips it on pre-commit.ci, which cannot run it; the CI job does. The other hooks are unchanged."
+
+[[change]]
+item = "setting-changed: pyproject.toml [tool.suiteguard.spec]"
+reason = "Lists the tests of the per-event path under checkers, so that any change to their code has to be declared: the default run leaves them out."
