@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from typing import TypeGuard
 
 _SUITE = "continuous-wave"
 
 
-def _is_finite_number(value: object) -> bool:
+def _is_finite_number(value: object) -> TypeGuard[int | float]:
     """Return whether value is a finite integer or float."""
     return isinstance(value, (int, float)) and math.isfinite(value)
 

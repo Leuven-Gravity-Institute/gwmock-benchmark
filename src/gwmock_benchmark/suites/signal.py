@@ -9,19 +9,21 @@ Two workloads:
 - **consistency** — the frequency-domain overlap (no time/phase maximization)
   between the ripple (JAX) backend and the LAL baseline, per approximant.
 
-Import-safe: ``numpy``, ``gwpy``, and ``gwmock_signal`` are imported lazily, so this
+Import-safe: ``numpy`` and ``gwmock_signal`` are imported lazily, so this
 module imports without the ``[signal]`` extra installed.
 """
 
 from __future__ import annotations
 
 import tempfile
+from importlib import import_module
 from pathlib import Path
+from typing import Any
 
 from gwmock_benchmark.harness import close, make_record, measure, provenance
 
 PACKAGE = "gwmock-signal"
-_LIBRARIES = ("ripplegw", "jax", "jaxlib", "lalsuite", "pycbc", "numpy", "gwpy")
+_LIBRARIES = ("ripplegw", "jax", "jaxlib", "lalsuite", "pycbc", "numpy", "gwmock-data")
 _BYTES_PER_SAMPLE = 8  # float64 strain
 _DEFAULT_START = 1_126_259_462.0
 _DEFAULT_DETECTORS = ("H1", "L1", "V1")
@@ -143,7 +145,7 @@ def _per_event_catalogue(backend, approximant, detector_names, catalogue, *, run
     from gwmock_signal.injection import inject_strains_sequential
     from gwmock_signal.multichannel.stack import DetectorStrainStack
     from gwmock_signal.projection.network import project_polarizations_to_network
-    from gwpy.timeseries import TimeSeries
+    from gwmock_signal.timeseries import TimeSeries
 
     sampling_frequency = run["sampling_frequency"]
     segment_duration = run["segment_duration"]
@@ -176,7 +178,7 @@ def _per_event_catalogue(backend, approximant, detector_names, catalogue, *, run
         )
         for name in detector_names:
             signal = projected[name]
-            signal_start, signal_end = signal.t0.value, signal.t0.value + signal.duration.value
+            signal_start, signal_end = signal.t0, signal.t0 + signal.duration
             for k, start in enumerate(starts):
                 if signal_start < start + segment_duration and signal_end > start:
                     channels[k][name] = inject_strains_sequential(channels[k][name], [signal])
@@ -356,10 +358,11 @@ def _overlap_loss(spectrum_a, spectrum_b, in_band) -> float:
 
 def _lal_fd_polarizations(approximant: str, params: dict, *, delta_f, f_min, f_max, f_ref):  # noqa: PLR0913
     """Return LAL frequency-domain (hp, hc) arrays on the grid 0..f_max (step delta_f)."""
-    import lal
-    import lalsimulation
     import numpy as np
 
+    # Any: type checkers do not see the names of these compiled modules.
+    lal: Any = import_module("lal")
+    lalsimulation: Any = import_module("lalsimulation")
     lal_params = lal.CreateDict()
     lalsimulation.SimInspiralWaveformParamsInsertTidalLambda1(lal_params, float(params.get("lambda_1", 0.0)))
     lalsimulation.SimInspiralWaveformParamsInsertTidalLambda2(lal_params, float(params.get("lambda_2", 0.0)))

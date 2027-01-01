@@ -1,7 +1,8 @@
 """Tests for the gwmock-signal benchmark suite.
 
 They run in the base environment (import-safety, CLI wiring and contribution checks). The tests
-that generate waveforms are in ``test_signal_integration.py``.
+that generate waveforms are in ``test_signal_integration.py`` and
+``test_signal_per_event_integration.py``.
 """
 
 from __future__ import annotations
