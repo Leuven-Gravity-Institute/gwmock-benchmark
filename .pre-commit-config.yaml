@@ -1,6 +1,11 @@
 # Vendored third-party libraries (minified) — never lint or reformat them.
 exclude: '^docs/javascripts/vendor/'
 
+ci:
+    # pre-commit.ci cannot run the pyright hook, which needs uv; the pyright job
+    # in .github/workflows/ci.yml runs it instead.
+    skip: [pyright]
+
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
       rev: v6.0.0
@@ -64,3 +69,15 @@ repos:
       rev: v8.30.1
       hooks:
           - id: gitleaks
+
+    - repo: local
+      hooks:
+          - id: pyright
+            name: pyright (type check)
+            # An environment of its own: PyCBC has no wheel for every Python that the project's
+            # environment can have, and without it the types that come from it go unchecked.
+            entry:
+                uv run --isolated --frozen --python 3.13 --extra signal pyright
+            language: system
+            pass_filenames: false
+            files: ^(src/.*\.pyi?|pyproject\.toml|uv\.lock)$

@@ -43,6 +43,7 @@ dev = [
   "pytest-mock>=3.17.0",
   "pytest>=9.2.0",
   "mutmut>=3.10.0",
+  "pyright==1.1.414",
 ]
 docs = ["zensical>=0.1.8", "mkdocstrings-python>=2.0.12"]
 build = ["hatch>=1.18.2"]
@@ -103,7 +104,10 @@ files = [
   ".typos.toml",
 ]
 # Tests outside the default run, which neither base-tests nor coverage runs: any change to their code has to be declared.
-checkers = ["tests/suites/test_signal_integration.py"]
+checkers = [
+  "tests/suites/test_signal_integration.py",
+  "tests/suites/test_signal_per_event_integration.py",
+]
 
 # May come with code once declared, since it cannot be split from the code: a suppression comment on a
 # new line, and a new test that skips where an optional package is missing. An existing test that gains a
@@ -176,6 +180,25 @@ pytest_add_cli_args = [
 # Scope mutation runs to a module via the mutant-name globs accepted by `mutmut run`, e.g.
 # `uv run mutmut run 'gwmock_benchmark.cli.main.*'` -- same invocation as the full run.
 
+[tool.pyright]
+# The package's imports are looked up in the environment, so the signal extra has to be installed.
+include = ["src/gwmock_benchmark"]
+# The oldest supported Python.
+pythonVersion = "3.13"
+# Every file passes the default mode. These pass strict mode too. A new file that can pass it is added here in a pull request
+# of its own, after the one that brings the code: any change to this list has to be declared.
+strict = [
+  "src/gwmock_benchmark/__init__.py",
+  "src/gwmock_benchmark/__main__.py",
+  "src/gwmock_benchmark/cli/__init__.py",
+  "src/gwmock_benchmark/cli/main.py",
+  "src/gwmock_benchmark/cli/submit.py",
+  "src/gwmock_benchmark/harness/submit.py",
+  "src/gwmock_benchmark/suites/__init__.py",
+  "src/gwmock_benchmark/utils/__init__.py",
+  "src/gwmock_benchmark/utils/log.py",
+  "src/gwmock_benchmark/version.py",
+]
 
 [tool.tox]
 legacy_tox_ini = """

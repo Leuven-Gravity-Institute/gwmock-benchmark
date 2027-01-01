@@ -49,6 +49,21 @@ submitting a pull request—this guide will help you get started.
     This installs hooks so formatting, linting, and other checks run when you
     commit.
 
+    Types are checked with [pyright](https://microsoft.github.io/pyright/), in CI for every pull
+    request and by a commit hook. It needs the packages of the `signal` extra, which are not all
+    available for Python 3.15, so this command uses an environment of its own:
+
+    ```shell
+    uv run --isolated --frozen --python 3.13 --extra signal pyright
+    ```
+
+    Every file must pass pyright's default mode. The files listed under `strict` in `[tool.pyright]`
+    (`pyproject.toml`) must also pass its strict mode. A new file that can pass it belongs on that
+    list. Any change to the list has to be declared (see `suiteguard (spec)` below), so add the file in
+    a pull request of its own after the one that brings the code. A comment that silences pyright, such as
+    `# pyright: ignore`, `# pyright: basic` or `# type: ignore`, has to be declared too, and
+    `typing.no_type_check` and stub files (`.pyi`) are not allowed.
+
     Pull request titles are validated in GitHub Actions (see
     `.github/workflows/semantic_pull_request.yml`) using the same Conventional
     Commit vocabulary described under [Commit Message Guidelines](#commit-message-guidelines).
@@ -126,8 +141,8 @@ submitting a pull request—this guide will help you get started.
     Marking an existing test `integration` takes it out of the default run, so it has to be declared
     too. **suiteguard (base-tests)** and **suiteguard (coverage)** do not run the tests with that
     mark. Keep such tests in a file of their own, as `tests/suites/test_signal_integration.py` does,
-    and list it in `checkers`, under `[tool.suiteguard.spec]`: any change to its code then has to be
-    declared.
+    add that file to a job in `.github/workflows/ci.yml`, and list it in `checkers`, under
+    `[tool.suiteguard.spec]`: any change to its code then has to be declared.
 
     Do not parametrize a test over the files of `data/` or the modules of the package: loop over them
     in the test instead, with pytest's `subtests`, as `tests/test_data.py` does. Each case would count
