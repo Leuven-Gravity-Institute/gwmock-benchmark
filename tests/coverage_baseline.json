@@ -1,0 +1,86 @@
+{
+    "src/gwmock_benchmark/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/__main__.py": {
+        "branches": 50.0,
+        "lines": 50.0
+    },
+    "src/gwmock_benchmark/cli/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/cli/aggregate.py": {
+        "branches": 80.0,
+        "lines": 89.09
+    },
+    "src/gwmock_benchmark/cli/main.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/cli/signal.py": {
+        "branches": 0.0,
+        "lines": 30.76
+    },
+    "src/gwmock_benchmark/cli/submit.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/cli/validate.py": {
+        "branches": 81.25,
+        "lines": 80.95
+    },
+    "src/gwmock_benchmark/harness/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/harness/dataset_api.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/harness/measure.py": {
+        "branches": 50.0,
+        "lines": 86.66
+    },
+    "src/gwmock_benchmark/harness/provenance.py": {
+        "branches": 78.57,
+        "lines": 88.37
+    },
+    "src/gwmock_benchmark/harness/record.py": {
+        "branches": 85.0,
+        "lines": 92.3
+    },
+    "src/gwmock_benchmark/harness/submit.py": {
+        "branches": 87.5,
+        "lines": 97.05
+    },
+    "src/gwmock_benchmark/harness/validate.py": {
+        "branches": 75.0,
+        "lines": 86.2
+    },
+    "src/gwmock_benchmark/suites/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/suites/ripplegw.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/suites/signal.py": {
+        "branches": 37.17,
+        "lines": 51.35
+    },
+    "src/gwmock_benchmark/utils/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_benchmark/utils/log.py": {
+        "branches": 0.0,
+        "lines": 17.64
+    },
+    "src/gwmock_benchmark/version.py": {
+        "branches": 100.0,
+        "lines": 66.66
+    }
+}
