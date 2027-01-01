@@ -12,7 +12,7 @@
 
 [[change]]
 item = "setting-changed: .github/workflows/ci.yml"
-reason = "Adds the pyright job, which checks the types, and lets the test-signal job run the tests of the per-event path too. The other jobs are unchanged."
+reason = "Adds the pyright job, which checks the types and that pyright left out no file, and lets the test-signal job run the tests of the per-event path too. The other jobs are unchanged."
 
 [[change]]
 item = "setting-changed: .pre-commit-config.yaml"

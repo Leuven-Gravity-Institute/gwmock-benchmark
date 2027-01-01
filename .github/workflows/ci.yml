@@ -118,3 +118,10 @@ jobs:
 
             - name: Run pyright
               run: uv run --no-sync pyright
+
+            # Pyright leaves out some files without an error, such as those in a
+            # hidden folder.
+            - name: Check that pyright left out no file
+              run: |
+                  uv run --no-sync pyright --stats > "$RUNNER_TEMP/pyright.txt"
+                  grep "^Found $(find -L src/gwmock_benchmark -iname '*.py' | wc -l) source files" "$RUNNER_TEMP/pyright.txt"

@@ -16,12 +16,6 @@ def test_pyright_checks_the_whole_package() -> None:
     # Any other key could switch checks off (typeCheckingMode, a report option) or leave files out (exclude, ignore).
     assert SETTINGS.keys() == {"include", "pythonVersion", "strict"}
     assert not (ROOT / "pyrightconfig.json").exists(), "pyright would read it instead of pyproject.toml"
-    files = [file.relative_to(ROOT) for file in (ROOT / "src/gwmock_benchmark").rglob("*.py")]
-    # Pyright leaves these folders out by default.
-    skipped = [
-        file for file in files for part in file.parts if part[0] == "." or part in {"node_modules", "__pycache__"}
-    ]
-    assert skipped == []
 
 
 def test_each_entry_of_the_strict_list_is_a_file() -> None:
@@ -39,9 +33,9 @@ def test_no_function_is_left_out_by_decorator() -> None:
 
 def test_no_stub_file_stands_in_for_a_module() -> None:
     """Pyright reads a stub (``.pyi``) instead of the module it names, and suiteguard does not look into stubs."""
-    stubs = []
+    stubs = [str(file) for file in (ROOT / "src").rglob("*.pyi", recurse_symlinks=True)]
     for folder, subfolders, files in ROOT.walk():
-        # Leaves out virtual environments, whose packages bring stubs of their own, and hidden folders.
+        # Outside src, leaves out virtual environments, whose packages bring stubs of their own, and hidden folders.
         subfolders[:] = [name for name in subfolders if name[0] != "." and not (folder / name / "pyvenv.cfg").exists()]
         stubs += [str(folder / file) for file in files if file.endswith(".pyi")]
     assert stubs == []
