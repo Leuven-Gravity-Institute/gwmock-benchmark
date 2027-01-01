@@ -64,6 +64,30 @@ submitting a pull request—this guide will help you get started.
     `# pyright: ignore`, `# pyright: basic` or `# type: ignore`, has to be declared too, and
     `typing.no_type_check` and stub files (`.pyi`) are not allowed.
 
+    The parts of the package are in layers, and each imports only from the layers below its own: the
+    command line at the top, the suites below it, and the harness and the version at the bottom. A
+    commit hook checks this with [import-linter](https://import-linter.readthedocs.io/), and
+    pre-commit.ci runs it for every pull request:
+
+    ```shell
+    uv run prek run import-linter --all-files
+    ```
+
+    The layers are listed in `[tool.importlinter]` (`pyproject.toml`), without exceptions. Move code
+    that two layers need to the lower one rather than adding an exception. A change to the list has to
+    be declared (see `suiteguard (spec)` below), so it comes in a pull request of its own, before the
+    code that needs it. For a new part of the package, add its name in parentheses, such as
+    `(new_part)`, to the lowest layer that is above all it will import from: the parentheses let the
+    check pass while the part does not exist yet.
+
+    Inside the package, import from the module that defines a name, not from the package itself:
+    `from gwmock_benchmark import X` counts as an import of every part that the package's
+    `__init__.py` imports.
+
+    The check reads import statements, so it does not see code that is found by its name at run time,
+    such as the suites that the command line gives to `importlib.import_module`. It skips a folder
+    without an `__init__.py` and compiled modules; `tests/test_source_tree.py` fails on them.
+
     Pull request titles are validated in GitHub Actions (see
     `.github/workflows/semantic_pull_request.yml`) using the same Conventional
     Commit vocabulary described under [Commit Message Guidelines](#commit-message-guidelines).
