@@ -21,3 +21,11 @@ reason = "Adds the pyright hook, and skips it on pre-commit.ci, which cannot run
 [[change]]
 item = "setting-changed: pyproject.toml [tool.suiteguard.spec]"
 reason = "Lists the tests of the per-event path under checkers, so that any change to their code has to be declared: the default run leaves them out."
+
+[[change]]
+item = "setting-changed: .pre-commit-config.yaml"
+reason = "Adds the import-linter hook, which checks the layers of the package. The other hooks are unchanged."
+
+[[change]]
+item = "setting-changed: pyproject.toml [tool.suiteguard.spec]"
+reason = "Adds tool.importlinter to the watched settings, so that a change to the layers has to be declared."

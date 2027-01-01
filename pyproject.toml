@@ -92,6 +92,7 @@ settings = [
   "tool.coverage",
   "tool.ruff",
   "tool.pyright",
+  "tool.importlinter",
   "tool.mutmut",
 ]
 # The first three are the defaults of suiteguard; then the settings of the other linters.
@@ -199,6 +200,27 @@ strict = [
   "src/gwmock_benchmark/utils/log.py",
   "src/gwmock_benchmark/version.py",
 ]
+
+[tool.importlinter]
+# Which part of the package may import which. A commit hook checks it, and pre-commit.ci runs that hook on
+# every pull request. An import under `if TYPE_CHECKING:` counts too. An import from gwmock_benchmark itself
+# counts as one of every part that its __init__.py imports. Code that is found by its name when the code runs is not
+# seen, such as the suites that the command line gives to importlib.import_module.
+root_package = "gwmock_benchmark"
+
+[[tool.importlinter.contracts]]
+id = "layers"
+name = "A part of gwmock_benchmark imports only from the layers below its own"
+type = "layers"
+containers = ["gwmock_benchmark"]
+# From the top down. Parts that share a line do not import from each other.
+layers = ["__main__", "cli", "suites | utils", "harness | version"]
+# Each new part of the package has to be given a layer. import-linter skips a folder without __init__.py
+# and compiled modules; tests/test_source_tree.py fails on them.
+exhaustive = true
+broken_contract_guidance = """
+Move the code that both parts need down to a layer that both may import from, or let the caller pass the value \
+in. A new part of the package goes into `layers`, in the lowest layer that is above all it imports from."""
 
 [tool.tox]
 legacy_tox_ini = """
