@@ -62,7 +62,7 @@ submitting a pull request—this guide will help you get started.
     list. Any change to the list has to be declared (see `suiteguard (spec)` below), so add the file in
     a pull request of its own after the one that brings the code. A comment that silences pyright, such as
     `# pyright: ignore`, `# pyright: basic` or `# type: ignore`, has to be declared too, and
-    `typing.no_type_check` is not allowed.
+    `typing.no_type_check` and stub files (`.pyi`) are not allowed.
 
     Pull request titles are validated in GitHub Actions (see
     `.github/workflows/semantic_pull_request.yml`) using the same Conventional
